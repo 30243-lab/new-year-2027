@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#100d1c">
+    <meta name="description" content="คำอวยพรปีใหม่ 2027 จาก P ถึง N">
+    <title>Happy New Year 2027 — P ♡ N</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #fff8f8;
+        --muted: #c6b7c8;
+        --rose: #ff91b8;
+        --gold: #f9d99b;
+        --night: #100d1c;
+        --panel: rgba(32, 24, 43, .82);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 50% 84%, rgba(116, 49, 83, .31), transparent 35rem),
+          radial-gradient(ellipse at 15% 15%, rgba(73, 52, 100, .25), transparent 34rem),
+          linear-gradient(160deg, #100d1c 10%, #181225 58%, #241426);
+        font-family: "Prompt", "Noto Sans Thai", "Leelawadee UI", sans-serif;
+      }
+
+      button, input { font: inherit; }
+      button { color: inherit; }
+
+      .stars, .stars::before, .stars::after {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        content: "";
+        background-image:
+          radial-gradient(1px 1px at 8% 18%, #fff 60%, transparent),
+          radial-gradient(1px 1px at 77% 12%, #f8d7e4 60%, transparent),
+          radial-gradient(1.5px 1.5px at 32% 38%, #fff 60%, transparent),
+          radial-gradient(1px 1px at 89% 55%, #f9d99b 60%, transparent),
+          radial-gradient(1px 1px at 16% 73%, #fff 60%, transparent),
+          radial-gradient(1px 1px at 58% 27%, #fff 60%, transparent),
+          radial-gradient(1.5px 1.5px at 68% 82%, #f8d7e4 60%, transparent);
+        background-size: 360px 340px;
+        opacity: .46;
+      }
+
+      .stars::before { transform: translate(120px, 85px); opacity: .45; }
+      .stars::after { transform: translate(-90px, 180px); opacity: .28; }
+
+      #fireworks {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .site-header, main, .site-footer { position: relative; z-index: 2; }
+
+      .site-header {
+        display: flex;
+        justify-content: center;
+        padding: 28px 20px 0;
+      }
+
+      .monogram {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: #fff;
+        font-family: "DM Sans", Arial, sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: .19em;
+      }
+
+      .monogram span { color: var(--rose); font-size: 19px; }
+
+      .hero {
+        display: grid;
+        min-height: calc(100svh - 92px);
+        place-items: center;
+        padding: 42px 22px 74px;
+        text-align: center;
+      }
+
+      .hero-content { width: min(100%, 720px); }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 24px;
+        color: var(--gold);
+        font-size: 12px;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before, .eyebrow::after {
+        width: 25px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold));
+        content: "";
+      }
+
+      .eyebrow::after { transform: rotate(180deg); }
+
+      h1 {
+        margin: 0;
+        color: #fff8f4;
+        font-family: "DM Sans", Arial, sans-serif;
+        font-size: clamp(42px, 10vw, 82px);
+        font-weight: 500;
+        letter-spacing: -.065em;
+        line-height: .96;
+        text-shadow: 0 0 48px rgba(255, 145, 184, .15);
+      }
+
+      h1 span {
+        display: block;
+        margin-top: 9px;
+        color: var(--rose);
+        font-size: .79em;
+        letter-spacing: .12em;
+      }
+
+      .hero-copy {
+        max-width: 480px;
+        margin: 25px auto 0;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 300;
+        line-height: 1.9;
+      }
+
+      .launch-button, .gift-button {
+        display: inline-flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        margin-top: 34px;
+        padding: 0 26px;
+        border: 1px solid rgba(255, 217, 226, .42);
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ff9fbd, #f079a9);
+        box-shadow: 0 10px 38px rgba(240, 121, 169, .22), inset 0 1px rgba(255, 255, 255, .4);
+        color: #301528;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+      }
+
+      .launch-button:hover, .gift-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 44px rgba(240, 121, 169, .34), inset 0 1px rgba(255, 255, 255, .4);
+      }
+
+      .launch-button:disabled { cursor: wait; opacity: .7; }
+      .launch-button:focus-visible, .gift-button:focus-visible, .close-button:focus-visible, .photo-picker:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+
+      .button-sparkle { font-size: 18px; }
+
+      .countdown {
+        min-height: 75px;
+        margin-top: 18px;
+        color: #fff;
+        font-family: "DM Sans", Arial, sans-serif;
+        font-size: clamp(42px, 11vw, 68px);
+        font-weight: 600;
+        line-height: 1.1;
+        text-shadow: 0 0 25px rgba(255, 145, 184, .7);
+      }
+
+      .countdown:empty { min-height: 0; }
+      .countdown.pop { animation: pop .55s ease both; }
+      @keyframes pop { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+
+      .sky-message {
+        min-height: 54px;
+        margin: 12px 0 0;
+        color: var(--gold);
+        font-family: "DM Sans", Arial, sans-serif;
+        font-size: clamp(21px, 6vw, 34px);
+        font-weight: 600;
+        letter-spacing: .035em;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity .8s ease, transform .8s ease;
+        text-shadow: 0 0 28px rgba(249, 217, 155, .36);
+      }
+
+      .sky-message.visible { opacity: 1; transform: translateY(0); }
+
+      .gift-reveal[hidden] { display: none; }
+
+      .gift-reveal {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 1s ease, opacity .7s ease;
+      }
+
+      .gift-reveal.visible { max-height: 150px; opacity: 1; }
+      .gift-button { margin-top: 8px; background: rgba(255, 255, 255, .08); color: var(--ink); }
+      .gift-button:hover { background: rgba(255, 255, 255, .15); }
+
+      .site-footer {
+        padding: 0 20px 27px;
+        color: rgba(222, 206, 221, .57);
+        font-family: "DM Sans", Arial, sans-serif;
+        font-size: 11px;
+        letter-spacing: .2em;
+        text-align: center;
+      }
+
+      .gift-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        display: grid;
+        overflow-y: auto;
+        place-items: center;
+        padding: 26px 16px;
+        background: rgba(8, 6, 14, .78);
+        opacity: 0;
+        transition: opacity .3s ease;
+        backdrop-filter: blur(12px);
+      }
+
+      .gift-overlay[hidden] { display: none; }
+      .gift-overlay.open { opacity: 1; }
+
+      .gift-card {
+        position: relative;
+        width: min(100%, 880px);
+        margin: auto;
+        padding: clamp(22px, 5vw, 48px);
+        border: 1px solid rgba(255, 211, 226, .2);
+        border-radius: 27px;
+        background:
+          radial-gradient(ellipse at 0% 0%, rgba(239, 133, 171, .12), transparent 42%),
+          linear-gradient(145deg, rgba(42, 31, 51, .98), rgba(24, 20, 34, .98));
+        box-shadow: 0 28px 100px rgba(0, 0, 0, .48), inset 0 1px rgba(255, 255, 255, .06);
+        transform: translateY(14px) scale(.99);
+        transition: transform .35s ease;
+      }
+
+      .gift-overlay.open .gift-card { transform: translateY(0) scale(1); }
+
+      .close-button {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        display: grid;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .16);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .06);
+        color: #fff;
+        cursor: pointer;
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      .gift-layout {
+        display: grid;
+        grid-template-columns: minmax(190px, .75fr) minmax(0, 1.4fr);
+        align-items: start;
+        gap: clamp(24px, 5vw, 52px);
+      }
+
+      .photo-column { position: sticky; top: 12px; }
+
+      .photo-frame {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 4 / 5;
+        border: 1px solid rgba(255, 208, 221, .35);
+        border-radius: 20px;
+        background: #291b35;
+        box-shadow: 0 16px 38px rgba(0, 0, 0, .25);
+      }
+
+      .photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+      .photo-picker {
+        display: block;
+        width: 100%;
+        margin-top: 12px;
+        padding: 10px 8px;
+        border: 1px solid rgba(255, 255, 255, .18);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .06);
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+        text-align: center;
+        transition: background .2s ease;
+      }
+
+      .photo-picker:hover { background: rgba(255, 255, 255, .12); }
+      .photo-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+      .letter-content { padding: 4px 0 2px; }
+      .letter-kicker { margin: 0 0 9px; color: var(--gold); font-size: 12px; letter-spacing: .13em; }
+
+      .letter-content h2 {
+        margin: 0 0 22px;
+        color: var(--rose);
+        font-size: clamp(23px, 4vw, 31px);
+        font-weight: 500;
+        line-height: 1.45;
+      }
+
+      .letter-copy { color: #e8dfe8; font-size: 14px; font-weight: 300; line-height: 1.95; }
+      .letter-copy p { margin: 0 0 15px; }
+
+      .signoff {
+        margin: 24px 0 0;
+        color: var(--gold);
+        font-family: "DM Sans", Arial, sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: .08em;
+        text-align: right;
+      }
+
+      @media (max-width: 620px) {
+        .site-header { padding-top: 22px; }
+        .hero { min-height: calc(100svh - 75px); padding-top: 30px; }
+        .hero-copy { font-size: 14px; }
+        .gift-overlay { place-items: start center; padding: 12px; }
+        .gift-card { border-radius: 20px; padding: 52px 20px 24px; }
+        .gift-layout { grid-template-columns: 1fr; gap: 25px; }
+        .photo-column { position: static; width: min(100%, 250px); margin: 0 auto; }
+        .photo-frame { aspect-ratio: 1 / 1; }
+        .letter-content h2 { margin-bottom: 16px; }
+        .letter-copy { font-size: 13px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" aria-hidden="true"></div>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <div class="monogram" aria-label="P หัวใจ N">P <span>♥</span> N</div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-content">
+          <p class="eyebrow">a little wish, from my heart to yours</p>
+          <h1 id="page-title">HAPPY NEW YEAR<span>2027</span></h1>
+          <p class="hero-copy">ก่อนจะเริ่มต้นปีใหม่ อยากชวนเธอมาจุดพลุ<br>แล้วรับของขวัญชิ้นเล็ก ๆ จากเค้านะ</p>
+          <button class="launch-button" id="launch-button" type="button">
+            <span class="button-sparkle" aria-hidden="true">✦</span>
+            จุดพลุของเรา
+            <span class="button-sparkle" aria-hidden="true">✦</span>
+          </button>
+          <div class="countdown" id="countdown" aria-live="polite"></div>
+          <p class="sky-message" id="sky-message" aria-live="polite">Happy New Year 2027</p>
+          <div class="gift-reveal" id="gift-reveal" hidden>
+            <button class="gift-button" id="gift-button" type="button">เปิดของขวัญของเค้า <span aria-hidden="true">♡</span></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">P ♡ N &nbsp;·&nbsp; 2027</footer>
+
+    <div class="gift-overlay" id="gift-overlay" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+      <article class="gift-card">
+        <button class="close-button" id="close-button" type="button" aria-label="ปิดของขวัญ">×</button>
+        <div class="gift-layout">
+          <div class="photo-column">
+            <div class="photo-frame">
+              <img id="gift-photo" src="assets/our-moment.svg" alt="ภาพของขวัญปีใหม่ P หัวใจ N">
+            </div>
+            <label class="photo-picker" for="photo-input">♡ &nbsp; แตะตรงนี้เพื่อเลือกรูปของเรา</label>
+            <input class="photo-input" id="photo-input" type="file" accept="image/*">
+          </div>
+          <div class="letter-content">
+            <p class="letter-kicker">A LETTER FOR YOU</p>
+            <h2 id="letter-title">Happy New Year 2027 นะคะ<br>เจ้าเด็กชายพัดของเค้าา♡</h2>
+            <div class="letter-copy">
+              <p>ขอบคุณนะที่เข้ามาเป็นส่วนหนึ่งในชีวิตเค้า ขอบคุณสำหรับทุกความรัก ความใส่ใจ และทุกความพยายามที่เธอมีให้เค้ามาตลอด</p>
+              <p>ปีนี้เค้าอาจไม่ได้มีโอกาสนับถอยหลังเข้าสู่ปีใหม่ไปพร้อมกับเธอ ไม่ได้อยู่ข้าง ๆ กันในช่วงเวลาที่เราอยากอยู่ด้วยกันที่สุด เค้าขอโทษนะที่เราไม่ได้เคานต์ดาวน์ด้วยกันอย่างที่ตั้งใจไว้</p>
+              <p>แต่เค้าอยากให้เธอรู้ว่า ความพยายามทุกอย่างที่เธอทำเพื่อให้เราได้ใช้เวลาร่วมกัน เค้าเห็นและรู้สึกขอบคุณมันมากจริง ๆ นะ มันมีความหมายกับเค้ามากเลย</p>
+              <p>ถึงปีนี้เราจะไม่ได้เริ่มต้นปีใหม่ด้วยกันต่อหน้า แต่เค้าก็ยังอยากเริ่มต้นปี 2027 โดยมีเธออยู่ในความคิดและในหัวใจเหมือนเดิม</p>
+              <p>ปีใหม่นี้ขอให้เธอมีความสุขมาก ๆ สุขภาพแข็งแรง เจอแต่เรื่องดี ๆ ขอให้สิ่งที่ตั้งใจไว้ค่อย ๆ สำเร็จ ขอให้เหนื่อยน้อยลง ยิ้มเยอะขึ้น และไม่ว่าจะเจอเรื่องอะไร เค้าก็ขอให้เธอผ่านมันไปได้อย่างดีนะ</p>
+              <p>ขอให้ปีนี้เป็นอีกปีที่เราได้เติบโตไปด้วยกัน เรียนรู้กันมากขึ้น เข้าใจกันมากขึ้น และมีความทรงจำดี ๆ ร่วมกันอีกเยอะ ๆ เลยและขอให้เราอยู่ข้ามปีแบบนี้ไปทุกๆปีเลยย</p>
+              <p>ขอบคุณที่ยังเป็นเธอ และขอบคุณที่มีเค้าอยู่ในปีของเธอนะ</p>
+              <p>รักนะเจ้าเด็กชายพัด จุ๊บๆ</p>
+            </div>
+            <p class="signoff">P ♡ N — 2027</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <script>
+      const canvas = document.querySelector("#fireworks");
+      const ctx = canvas.getContext("2d");
+      const launchButton = document.querySelector("#launch-button");
+      const countdown = document.querySelector("#countdown");
+      const skyMessage = document.querySelector("#sky-message");
+      const giftReveal = document.querySelector("#gift-reveal");
+      const giftButton = document.querySelector("#gift-button");
+      const giftOverlay = document.querySelector("#gift-overlay");
+      const closeButton = document.querySelector("#close-button");
+      const photoInput = document.querySelector("#photo-input");
+      const giftPhoto = document.querySelector("#gift-photo");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const particles = [];
+      let width = 0;
+      let height = 0;
+      let pixelRatio = 1;
+      let rocket = null;
+      let animationFrame = 0;
+      let animationStarted = 0;
+      let hasLaunched = false;
+      let previousFocus = null;
+
+      function resizeCanvas() {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
+
+      function addBurst(x, y, color, count = 70) {
+        for (let i = 0; i < count; i += 1) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1 + Math.random() * 4.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            targetX: null,
+            targetY: null,
+            color: Math.random() > .62 ? "#f9d99b" : color,
+            size: 1 + Math.random() * 2.2,
+            alpha: 1,
+            life: .8 + Math.random() * 1.2,
+            age: 0
+          });
+        }
+      }
+
+      function makeMonogramTargets() {
+        const fontSize = Math.min(94, width * .22);
+        const offscreen = document.createElement("canvas");
+        const measure = offscreen.getContext("2d");
+        offscreen.width = Math.max(1, Math.floor(Math.min(width * .86, 470)));
+        offscreen.height = Math.ceil(fontSize * 1.45);
+        measure.font = `700 ${fontSize}px Georgia, serif`;
+        measure.textAlign = "center";
+        measure.textBaseline = "middle";
+        measure.fillStyle = "#fff";
+        const center = offscreen.width / 2;
+        const side = offscreen.width * .28;
+        measure.fillText("P", side, offscreen.height / 2);
+        measure.fillText("♥", center, offscreen.height / 2 + fontSize * .03);
+        measure.fillText("N", offscreen.width - side, offscreen.height / 2);
+        const pixels = measure.getImageData(0, 0, offscreen.width, offscreen.height).data;
+        const targets = [];
+        for (let y = 0; y < offscreen.height; y += 4) {
+          for (let x = 0; x < offscreen.width; x += 4) {
+            if (pixels[(y * offscreen.width + x) * 4 + 3] > 100) {
+              targets.push({
+                x: width / 2 + x - offscreen.width / 2,
+                y: Math.max(100, height * .15) + y - offscreen.height / 2
+              });
+            }
+          }
+        }
+        return targets;
+      }
+
+      function launchFormation(x, y) {
+        addBurst(x, y, "#ff91b8", 150);
+        const targets = makeMonogramTargets();
+        targets.forEach((target, index) => {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.5 + Math.random() * 4;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            targetX: target.x,
+            targetY: target.y,
+            color: index % 8 === 0 ? "#f9d99b" : "#ff9bc0",
+            size: 1.2 + Math.random() * 1.7,
+            alpha: 1,
+            life: 9,
+            age: 0,
+            forming: true,
+            delay: Math.random() * .28
+          });
+        });
+        skyMessage.classList.add("visible");
+        window.setTimeout(() => {
+          giftReveal.hidden = false;
+          requestAnimationFrame(() => giftReveal.classList.add("visible"));
+        }, 900);
+      }
+
+      function drawFrame(timestamp) {
+        if (!animationStarted) animationStarted = timestamp;
+        const elapsed = (timestamp - animationStarted) / 1000;
+        ctx.clearRect(0, 0, width, height);
+
+        if (rocket) {
+          const progress = Math.min(1, (timestamp - rocket.started) / 1050);
+          const eased = 1 - (1 - progress) ** 3;
+          rocket.currentY = rocket.startY + (rocket.targetY - rocket.startY) * eased;
+          ctx.save();
+          ctx.shadowBlur = 19;
+          ctx.shadowColor = "#ffb0ca";
+          ctx.fillStyle = "#fff2f8";
+          ctx.beginPath();
+          ctx.arc(rocket.x, rocket.currentY, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+          for (let i = 0; i < 3; i += 1) {
+            ctx.globalAlpha = .35 - i * .09;
+            ctx.fillStyle = "#ff91b8";
+            ctx.beginPath();
+            ctx.arc(rocket.x, rocket.currentY + 9 + i * 7, 2 - i * .35, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          if (progress === 1) {
+            launchFormation(rocket.x, rocket.targetY);
+            rocket = null;
+          }
+        }
+
+        for (let index = particles.length - 1; index >= 0; index -= 1) {
+          const particle = particles[index];
+          const delta = Math.min(.035, (timestamp - (particle.lastFrame || timestamp)) / 1000);
+          particle.lastFrame = timestamp;
+          particle.age += delta;
+          if (particle.age < (particle.delay || 0)) continue;
+          const age = particle.age - (particle.delay || 0);
+
+          if (particle.forming && age > .5) {
+            const settle = Math.min(1, (age - .5) * 1.9);
+            particle.x += (particle.targetX - particle.x) * (.04 + settle * .12);
+            particle.y += (particle.targetY - particle.y) * (.04 + settle * .12);
+          } else {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            particle.vx *= .986;
+            particle.vy = particle.vy * .986 + .025;
+          }
+
+          const fadeStart = particle.forming ? 7.8 : particle.life * .45;
+          particle.alpha = particle.age > fadeStart ? Math.max(0, 1 - (particle.age - fadeStart) / (particle.life - fadeStart)) : 1;
+          if (particle.alpha <= 0 || particle.y > height + 40) {
+            particles.splice(index, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = particle.alpha;
+          ctx.fillStyle = particle.color;
+          ctx.shadowBlur = particle.forming ? 9 : 5;
+          ctx.shadowColor = particle.color;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+        if (particles.length || rocket || elapsed < 1) {
+          animationFrame = window.requestAnimationFrame(drawFrame);
+        } else {
+          animationFrame = 0;
+          animationStarted = 0;
+        }
+      }
+
+      function startAnimation() {
+        if (!animationFrame) animationFrame = window.requestAnimationFrame(drawFrame);
+      }
+
+      function beginFireworks() {
+        if (hasLaunched) return;
+        hasLaunched = true;
+        launchButton.disabled = true;
+        launchButton.innerHTML = '<span class="button-sparkle" aria-hidden="true">✦</span> กำลังส่งความรักขึ้นฟ้า <span class="button-sparkle" aria-hidden="true">✦</span>';
+        const values = ["3", "2", "1", "♡"];
+        let index = 0;
+
+        function showCount() {
+          countdown.textContent = values[index];
+          countdown.classList.remove("pop");
+          void countdown.offsetWidth;
+          countdown.classList.add("pop");
+          index += 1;
+          if (index < values.length) {
+            window.setTimeout(showCount, reducedMotion ? 250 : 700);
+          } else {
+            window.setTimeout(() => {
+              countdown.textContent = "";
+              rocket = {
+                x: width / 2,
+                startY: height + 10,
+                targetY: Math.max(100, height * .17),
+                currentY: height + 10,
+                started: performance.now()
+              };
+              startAnimation();
+            }, reducedMotion ? 120 : 380);
+          }
+        }
+        showCount();
+      }
+
+      function openGift() {
+        previousFocus = document.activeElement;
+        giftOverlay.hidden = false;
+        requestAnimationFrame(() => {
+          giftOverlay.classList.add("open");
+          closeButton.focus();
+        });
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeGift() {
+        giftOverlay.classList.remove("open");
+        document.body.style.overflow = "";
+        window.setTimeout(() => {
+          giftOverlay.hidden = true;
+          if (previousFocus) previousFocus.focus();
+        }, 300);
+      }
+
+      launchButton.addEventListener("click", beginFireworks);
+      giftButton.addEventListener("click", openGift);
+      closeButton.addEventListener("click", closeGift);
+      giftOverlay.addEventListener("click", (event) => {
+        if (event.target === giftOverlay) closeGift();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !giftOverlay.hidden) closeGift();
+      });
+      photoInput.addEventListener("change", (event) => {
+        const [file] = event.target.files;
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          event.target.value = "";
+          return;
+        }
+        giftPhoto.src = URL.createObjectURL(file);
+      });
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+    </script>
+  </body>
+</html>
