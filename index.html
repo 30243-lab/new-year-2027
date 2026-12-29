@@ -177,6 +177,54 @@
 
       .button-sparkle { font-size: 18px; }
 
+      .music-widget {
+        width: min(100%, 360px);
+        margin: 18px auto 0;
+      }
+
+      .music-toggle {
+        display: inline-flex;
+        min-height: 42px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 18px;
+        border: 1px solid rgba(255, 217, 226, .28);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .055);
+        color: #f4dce8;
+        cursor: pointer;
+        font-size: 13px;
+        transition: background .2s ease, border-color .2s ease;
+      }
+
+      .music-toggle:hover, .music-toggle[aria-expanded="true"] {
+        border-color: rgba(255, 145, 184, .65);
+        background: rgba(255, 145, 184, .13);
+      }
+
+      .music-toggle:focus-visible, .youtube-link:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+
+      .music-note { color: var(--rose); font-size: 17px; }
+
+      .music-player {
+        margin-top: 14px;
+        padding: 14px;
+        border: 1px solid rgba(255, 211, 226, .18);
+        border-radius: 18px;
+        background: var(--panel);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, .22);
+      }
+
+      .music-player[hidden] { display: none; }
+      .music-caption { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+      .music-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 11px; }
+      .youtube-link { display: inline-block; margin-top: 10px; color: #f3bdd0; font-size: 12px; text-decoration: none; }
+      .youtube-link:hover { text-decoration: underline; }
+
       .countdown {
         min-height: 75px;
         margin-top: 18px;
@@ -381,6 +429,17 @@
             จุดพลุของเรา
             <span class="button-sparkle" aria-hidden="true">✦</span>
           </button>
+          <div class="music-widget">
+            <button class="music-toggle" id="music-toggle" type="button" aria-expanded="false" aria-controls="music-player">
+              <span class="music-note" aria-hidden="true">♫</span>
+              <span id="music-toggle-label">เปิดเพลงในเว็บ</span>
+            </button>
+            <div class="music-player" id="music-player" hidden>
+              <p class="music-caption">เพลงจาก YouTube · กดปิดได้ทุกเมื่อ</p>
+              <div class="music-frame" id="music-frame"></div>
+              <a class="youtube-link" href="https://youtu.be/AG47IuZNAFs?si=d2oJolg-C-MLU854" target="_blank" rel="noopener noreferrer">หากเล่นไม่ได้ เปิดเพลงบน YouTube ↗</a>
+            </div>
+          </div>
           <div class="countdown" id="countdown" aria-live="polite"></div>
           <p class="sky-message" id="sky-message" aria-live="polite">Happy New Year 2027</p>
           <div class="gift-reveal" id="gift-reveal" hidden>
@@ -426,6 +485,10 @@
       const canvas = document.querySelector("#fireworks");
       const ctx = canvas.getContext("2d");
       const launchButton = document.querySelector("#launch-button");
+      const musicToggle = document.querySelector("#music-toggle");
+      const musicToggleLabel = document.querySelector("#music-toggle-label");
+      const musicPlayer = document.querySelector("#music-player");
+      const musicFrame = document.querySelector("#music-frame");
       const countdown = document.querySelector("#countdown");
       const skyMessage = document.querySelector("#sky-message");
       const giftReveal = document.querySelector("#gift-reveal");
@@ -663,7 +726,38 @@
         }, 300);
       }
 
+      function toggleMusic() {
+        const isPlaying = musicToggle.getAttribute("aria-expanded") === "true";
+        if (isPlaying) {
+          musicFrame.replaceChildren();
+          musicPlayer.hidden = true;
+          musicToggle.setAttribute("aria-expanded", "false");
+          musicToggleLabel.textContent = "เปิดเพลงในเว็บ";
+          return;
+        }
+
+        const videoId = "AG47IuZNAFs";
+        const iframe = document.createElement("iframe");
+        const params = new URLSearchParams({
+          autoplay: "1",
+          controls: "1",
+          loop: "1",
+          playlist: videoId,
+          rel: "0"
+        });
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?${params}`;
+        iframe.title = "เพลงปีใหม่จาก YouTube";
+        iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        musicFrame.replaceChildren(iframe);
+        musicPlayer.hidden = false;
+        musicToggle.setAttribute("aria-expanded", "true");
+        musicToggleLabel.textContent = "ปิดเพลง";
+      }
+
       launchButton.addEventListener("click", beginFireworks);
+      musicToggle.addEventListener("click", toggleMusic);
       giftButton.addEventListener("click", openGift);
       closeButton.addEventListener("click", closeGift);
       giftOverlay.addEventListener("click", (event) => {
